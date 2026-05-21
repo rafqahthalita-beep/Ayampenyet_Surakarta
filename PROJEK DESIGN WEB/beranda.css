@@ -1,0 +1,60 @@
+
+
+main {
+    min-height: 85vh !important; /* Paksa main setinggi layar */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+}
+
+.hero-box {
+    margin: auto !important; /* Hukum alam CSS: margin auto + flex = PAS TENGAH */
+}
+
+.hero-box {
+    width: 100%;
+    max-width: 1150px; /* Kunci biar kotaknya ngerem, gak bablas ke samping */
+    margin: 0 auto; 
+    min-height: 480px; 
+    padding: 60px 80px;
+    background: url('https://www.transparenttextures.com/patterns/arabesque.png'), linear-gradient(135deg, #0F1C0A 0%, #1A3312 40%, #7A5C1E 100%);
+    border-radius: 40px;
+    color: white;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 60px rgba(229, 169, 60, 0.2);
+    border: 2px solid rgba(229, 169, 60, 0.4); 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text-content { flex: 1.2; display: flex; flex-direction: column; justify-content: center; }
+.hero-text-content h2 { font-size: 58px; margin-bottom: 20px; font-weight: 700; line-height: 1.2; }
+.hero-text-content h2 span { color: #E5A93C; }
+.hero-text-content p { font-size: 22px; margin-bottom: 40px; opacity: 0.9; }
+
+.hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+.btn-primary, .btn-wa { display: inline-block; padding: 16px 35px; border-radius: 30px; font-weight: 600; text-decoration: none; transition: 0.3s; font-size: 16px; }
+.btn-primary { background: #E5A93C; color: #1A3312; }
+.btn-wa { border: 2px solid #E5A93C; color: #FFF; background: transparent; }
+.btn-primary:hover, .btn-wa:hover { transform: translateY(-3px); background: #CF922D; color: #FFF; border-color: #CF922D;}
+
+.hero-image-content { flex: 1; display: flex; justify-content: center; position: relative; }
+.hero-image-content img { width: 100%; max-width: 420px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; border: 6px solid rgba(255, 255, 255, 0.15); box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 50px rgba(229, 169, 60, 0.2); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.hero-image-content img:hover { transform: rotate(5deg) scale(1.05); border-color: rgba(229, 169, 60, 0.5); }
+
+@media screen and (max-width: 900px) {
+    .hero-box { flex-direction: column; text-align: center; padding: 40px 30px; }
+    .hero-text-content { align-items: center; }
+    .hero-btns { justify-content: center; }
+    .hero-image-content img { max-width: 320px; }
+}

@@ -1,0 +1,40 @@
+/* --- LOKASI --- */
+.lokasi-box { 
+    /* Ini jurus gradasi + motif arabesque kayak di Beranda */
+    background: url('https://www.transparenttextures.com/patterns/arabesque.png'), linear-gradient(135deg, #0F1C0A 0%, #1A3312 40%, #7A5C1E 100%);
+    color: #FFF; 
+    padding: 60px 70px; 
+    border-radius: 40px; 
+    text-align: center; 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 60px rgba(229, 169, 60, 0.2);
+    border: 2px solid rgba(229, 169, 60, 0.4); 
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.lokasi-box h2 { color: #FFF; font-size: 42px; margin-bottom: 20px;}
+.lokasi-box h2::after { background: #E5A93C; }
+
+.lokasi-flex { display: flex; gap: 40px; justify-content: center; margin-top: 40px; }
+.info-item { background: #FFFFFF; color: #333; padding: 40px; flex: 1; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.3);}
+.info-item h4 { color: #BC4A3C; font-size: 24px; margin-bottom: 15px; font-weight: 700;}
+.info-item p { font-size: 18px; line-height: 1.6;}
+
+/* BINGKAI BUAT GOOGLE MAPS BIAR RAPI */
+.map-container {
+    margin-top: 50px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 6px solid #FFF; /* Bingkai putih tebal */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.map-container iframe {
+    display: block; /* Biar gak ada celah kosong di bawah peta */
+}
+
+@media screen and (max-width: 900px) {
+    .lokasi-flex { flex-direction: column; }
+    .lokasi-box { padding: 40px 30px; }
+}

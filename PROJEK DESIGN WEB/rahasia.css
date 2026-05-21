@@ -1,0 +1,49 @@
+/* --- TENTANG / RAHASIA DAPUR --- */
+.about-flex { 
+    display: flex; 
+    gap: 50px; /* Jarak antara gambar dan teks */
+    align-items: center; 
+    justify-content: center;
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.about-image {
+    flex: 1.5; /* INI KUNCINYA: Kasih porsi lebih besar buat gambar */
+    display: flex;
+}
+
+.about-image img { 
+    width: 100%; 
+    height: auto; 
+    border-radius: 20px; 
+    border: 10px solid #FFF; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15); 
+    transform: rotate(-2deg); 
+    transition: 0.3s; 
+}
+
+.about-image img:hover { transform: rotate(0deg); }
+
+.card-modern { 
+    background: #FFFFFF; 
+    padding: 50px; 
+    flex: 1; /* Porsi sisa buat teks */
+    border-radius: 20px; 
+    border-left: 10px solid #BC4A3C; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+}
+
+.card-modern p { 
+    font-size: 20px; 
+    line-height: 1.9; 
+    color: #444444; 
+}
+
+/* Responsif buat HP */
+@media screen and (max-width: 900px) {
+    .about-flex { flex-direction: column; text-align: center; }
+    .about-image { flex: 1; }
+    .card-modern { flex: 1; border-left: none; border-top: 10px solid #BC4A3C; }
+}

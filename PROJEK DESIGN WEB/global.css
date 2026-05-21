@@ -1,0 +1,183 @@
+/* --- RESET & DASAR --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    color: #FAF5EB; 
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    background: linear-gradient(rgba(25, 20, 15, 0.75), rgba(25, 20, 15, 0.85)), url('wood.jpg') center/cover;
+    background-attachment: fixed;
+    
+    /* Tambahan biar konten gak ketutupan footer yang nempel: */
+    padding-bottom: 60px; 
+}
+
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+/* --- HEADER & NAVBAR --- */
+header {
+    background: #1A3312; 
+    padding: 20px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+header h1 { font-size: 26px; color: #FFF; }
+header h1 span { color: #E5A93C; }
+
+nav ul { list-style: none; }
+nav ul li { display: inline-block; margin-left: 20px; }
+nav ul li a {
+    color: #E8E5D9;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    background: #E5A93C;
+    color: #1A3312;
+    font-weight: 600;
+}
+
+/* --- KONTEN UTAMA --- */
+main {
+    flex: 1;
+    display: flex;
+    align-items: flex-start; /* INI OBATNYA: Tarik semua konten biar mulai dari atas! */
+    justify-content: center; 
+    min-height: calc(100vh - 100px); 
+    padding: 60px 20px; /* Kasih jarak 60px dari header biar judulnya pas, gak terlalu nempel */
+}
+
+.container {
+    width: 100%;
+    max-width: 1150px; /* INI PENTING BIAR GAK MELAR FULL LAYAR */
+}
+
+/* --- JUDUL HALAMAN UMUM --- */
+.page-title {
+    padding-top: 20px; /* Tambahin ini biar nggak terlalu nempel header */
+    font-size: 46px;
+    color: #FFF; /* INI KUNCINYA: Diganti jadi putih biar nyala! */
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 15px;
+    font-weight: 700;
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: #BC4A3C;
+    border-radius: 2px;
+}
+
+/* --- FOOTER NEMPEL TERUS (FIXED) --- */
+footer {
+    width: 100%;
+    background: linear-gradient(180deg, #1A3312 0%, #0F1C0A 100%);
+    color: #8C9985;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    
+    /* INI JURUS BIAR NEMPEL DI BAWAH LAYAR: */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000; 
+}
+
+/* --- RESPONSIF HEADER --- */
+@media screen and (max-width: 900px) {
+    .header-container { flex-direction: column; gap: 15px; }
+
+    /* =========================================================
+   JURUS SAPU JAGAT HP: RESPONSIVE UNTUK SEMUA HALAMAN!
+   (Wajib taruh di paling bawah global.css)
+   ========================================================= */
+
+@media screen and (max-width: 900px) {
+    /* 1. HEADER / NAVBAR BIAR GAK TUMUMPANG TINDIH */
+    header {
+        flex-direction: column !important;
+        padding: 15px !important;
+        text-align: center !important;
+    }
+    nav ul {
+        flex-direction: column !important; /* Menu navbar berbaris ke bawah */
+        gap: 15px !important;
+        margin-top: 15px !important;
+    }
+
+    /* 2. KONTEN UTAMA LEBIH LONGGAR DI HP */
+    main {
+        padding: 30px 15px !important;
+    }
+
+    /* 3. BERANDA / HERO BOX BIAR GAK KEPOTONG */
+    .hero-box {
+        flex-direction: column !important;
+        padding: 30px 20px !important;
+        text-align: center !important;
+    }
+
+    /* 4. RAHASIA DAPUR BIAR GAMBAR & TEKS NUMPUK RAPI */
+    .about-flex {
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+    .card-modern {
+        padding: 30px 20px !important;
+        border-left: none !important; /* Hapus garis kiri */
+        border-top: 8px solid #BC4A3C !important; /* Pindah garis ke atas */
+    }
+
+    /* 5. MENU, GALERI, & LOKASI DIPAKSA NUMPUK KE BAWAH (COLUMN) */
+    .menu-grid, 
+    .galeri-grid, 
+    .lokasi-flex {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 30px !important;
+    }
+
+    /* 6. UKURAN SEMUA KOTAK DIPASIN SAMA LEBAR HP */
+    .menu-item, 
+    .photo-card, 
+    .info-item,
+    .about-image img {
+        width: 100% !important;
+        max-width: 350px !important; /* Maksimal segede layar HP rata-rata */
+        margin: auto !important;
+    }
+
+    /* 7. GOOGLE MAPS BIAR GAK KETINGGIAN DI HP */
+    .map-container iframe {
+        height: 250px !important;
+    }
+}
+}

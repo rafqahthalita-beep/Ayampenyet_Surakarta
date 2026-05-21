@@ -1,0 +1,49 @@
+/* --- GALERI --- */
+.photo-card { width: 330px; padding: 15px; background: #FFFFFF; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+.photo-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; }
+.photo-card p { text-align: center; margin-top: 15px; font-weight: 700; color: #1A3312; font-size: 18px; text-transform: uppercase;}
+
+.galeri-grid {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 40px; /* Jarak antar kotak foto */
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* --- ANIMASI GOYANG PAS DI-KLIK --- */
+
+/* --- WADAH FOTO GALERI BIKIN LEBIH GEDE --- */
+.photo-card {
+    width: 350px; /* INI KUNCINYA: Lebarin kotaknya dari yang sebelumnya! */
+    background: #FFFFFF;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    cursor: pointer; /* Biar kursor jadi tangan pas mau diklik/hover */
+}
+
+/* --- GAMBAR FOTONYA --- */
+.photo-card img {
+    width: 100%;
+    height: 250px; /* Paksa tingginya seragam semua biar rapi! */
+    object-fit: cover; /* Biar foto gak gepeng walaupun dipaksa tingginya */
+    border-radius: 10px;
+}
+
+/* --- TEKS DI BAWAH FOTO --- */
+.photo-card p {
+    font-size: 20px; /* Gedein dikit fontnya biar imbang sama foto */
+    font-weight: 700;
+    color: #1A3312; /* Warna hijau gelap biar senada */
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+/* --- EFEK GOYANGNYA (Tetep aman biarpun fotonya gede) --- */
+.photo-card:hover {
+    animation: goyang-asik 0.3s ease-in-out !important;
+}

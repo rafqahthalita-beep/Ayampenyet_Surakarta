@@ -1,0 +1,11 @@
+/* --- TENTANG / RAHASIA DAPUR --- */
+.about-flex { display: flex; gap: 60px; align-items: center; }
+.about-image img { width: 100%; max-width: 580px; border-radius: 20px; border: 10px solid #FFF; box-shadow: 0 20px 40px rgba(0,0,0,0.15); transform: rotate(-2deg); transition: 0.3s; }
+.about-image img:hover { transform: rotate(0deg); }
+.card-modern { background: #FFFFFF; padding: 50px 60px; flex: 1; border-radius: 20px; border-left: 10px solid #BC4A3C; box-shadow: 0 15px 35px rgba(0,0,0,0.08); }
+.card-modern p { font-size: 20px; line-height: 1.9; color: #444444; }
+
+@media screen and (max-width: 900px) {
+    .about-flex { flex-direction: column; text-align: center; }
+    .card-modern { border-left: none; border-top: 10px solid #BC4A3C; }
+}
